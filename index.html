@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding 全景探索與學習互動圖鑑</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            teal: '#0d9488',
+                            amber: '#d97706',
+                            purple: '#7c3aed',
+                            rose: '#e11d48'
+                        },
+                        surface: {
+                            bg: '#f8fafc',
+                            card: '#ffffff',
+                            muted: '#f1f5f9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<!--
+    Chosen Palette: Vibrant Modern Tech (Primary Blue #2563EB, Teal #0D9488, Amber #D97706, Purple #7C3AED, Surface #F8FAFC)
+    Narrative & Structure Plan:
+    1. Hero Header & Key Statistics: High-impact KPI counters highlighting zero-syntax barrier, 10-min MVP creation, and paradigm shift.
+    2. Section 1 - Concept & Paradigm Shift: Comparing traditional coding vs. Vibe Coding with a Chart.js Skill Shift Bar Chart.
+    3. Section 2 - AI Tool Matrix: Interactive category filters for Claude 3.5 Sonnet, Cursor, Windsurf, GitHub Copilot + Multi-attribute Chart.js Radar Chart + Golden Combo highlight.
+    4. Section 3 - Beginner Strategy & Trap Defense: Interactive trap cards with flip/toggle mechanics revealing countermeasures + Beginner Tool Progression Ladder.
+    5. Section 4 - Practical 4-Step Workflow & Prompt Generator: Interactive step-by-step simulator + Prompt builder sandbox with 1-click copy function.
+    6. Section 5 - Tool Matchmaker Diagnostic Quiz: Interactive 3-question diagnostic tool delivering personalized AI tool recommendations.
+    
+    Visualization Justification:
+    - Skill Shift Chart: Bar chart highlighting developer capability redistribution (syntax vs architecture).
+    - AI Tools Comparison: Radar chart evaluating intelligence, agent autonomy, multi-file editing, security, and beginner ease.
+    
+    CONFIRMATION: NEITHER Mermaid JS NOR SVG were used anywhere in this output. All icons use standard Unicode / HTML elements.
+-->
+<body class="bg-surface-bg text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-900">
+
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <span class="text-2xl">⚡</span>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">Vibe Coding <span class="text-brand-600 font-medium text-base">全景互動圖鑑</span></span>
+                </div>
+                <nav class="hidden md:flex space-x-1 lg:space-x-2">
+                    <button onclick="scrollToSection('concept')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-slate-100 transition-colors">核心概念</button>
+                    <button onclick="scrollToSection('tools')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-slate-100 transition-colors">AI 工具陣容</button>
+                    <button onclick="scrollToSection('beginners')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-slate-100 transition-colors">新手指南與避坑</button>
+                    <button onclick="scrollToSection('workflow')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-slate-100 transition-colors">4步驟實戰流程</button>
+                    <button onclick="scrollToSection('quiz')" class="px-3 py-2 rounded-lg text-sm font-medium text-brand-600 bg-brand-50 hover:bg-brand-100 transition-colors">🎯 工具適配測驗</button>
+                </nav>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+                        <span class="text-xl">☰</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1">
+            <button onclick="scrollToSection('concept'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">核心概念</button>
+            <button onclick="scrollToSection('tools'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">AI 工具陣容</button>
+            <button onclick="scrollToSection('beginners'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">新手指南與避坑</button>
+            <button onclick="scrollToSection('workflow'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">4步驟實戰流程</button>
+            <button onclick="scrollToSection('quiz'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-brand-600 bg-brand-50">🎯 工具適配測驗</button>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <section class="bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+            <div class="relative z-10 max-w-3xl space-y-4">
+                <div class="inline-flex items-center space-x-2 bg-brand-500/20 border border-brand-400/30 rounded-full px-3 py-1 text-xs sm:text-sm text-brand-200 font-medium">
+                    <span>🚀 Andrej Karpathy (前 OpenAI / Tesla AI) 2025 提倡之開發新範式</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                    不用親手背語法，<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-teal-300 to-amber-300">用自然語言「Vibe」指揮 AI 寫程式</span>
+                </h1>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                    Vibe Coding 代表軟體開發正式邁入「意圖驅動」時代。開發者角色從「一行行寫代碼的工人」提升為「AI 的總架構師與審查員」。本圖鑑整合核心概念、AI 工具比較與新手實戰心法，助你快速上手！
+                </p>
+                <div class="pt-4 flex flex-wrap gap-4">
+                    <button onclick="scrollToSection('quiz')" class="px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold shadow-lg shadow-brand-500/30 transition-all flex items-center space-x-2">
+                        <span>🎯 測驗：哪款 AI 工具最適合我？</span>
+                    </button>
+                    <button onclick="scrollToSection('concept')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium border border-white/20 transition-all">
+                        探索開發新範式 ↓
+                    </button>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-slate-700/60 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                    <div class="text-2xl font-bold text-blue-400">零語法障礙</div>
+                    <div class="text-xs text-slate-400 mt-1">自然語言直接溝通</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                    <div class="text-2xl font-bold text-teal-400">10 分鐘</div>
+                    <div class="text-xs text-slate-400 mt-1">新手打造首款可運行 App</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                    <div class="text-2xl font-bold text-amber-400">Claude 3.5</div>
+                    <div class="text-xs text-slate-400 mt-1">頂尖邏輯與代碼生成大腦</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                    <div class="text-2xl font-bold text-purple-400">4 步驟</div>
+                    <div class="text-xs text-slate-400 mt-1">「提出-生成-解釋-微調」心法</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="concept" class="scroll-mt-20 space-y-6">
+            <div class="border-l-4 border-brand-600 pl-4">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">一、 什麼是 Vibe Coding？概念與範式轉移</h2>
+                <p class="text-slate-600 mt-1">
+                    Vibe Coding 指的是開發者主要透過自然語言 Prompt 引導 AI 生成、修改與重構代碼，憑藉高層次「感覺（Vibe）」與邏輯進行測試與驗收。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="p-2 bg-slate-100 rounded-lg text-slate-700 font-bold">📜 傳統開發範式 (Traditional)</div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex items-start space-x-2">
+                            <span class="text-red-500 font-bold">✕</span>
+                            <span><strong>死記硬背語法：</strong>需熟記特定程式語言函數、標點符號與括號配對。</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-red-500 font-bold">✕</span>
+                            <span><strong>環境設定卡關：</strong>新手常耗費大量時間在本地環境配置與版本衝突。</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-red-500 font-bold">✕</span>
+                            <span><strong>手寫樣板程式：</strong>需要重複撰寫 Boilerplate 代碼，開發週期長。</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-gradient-to-br from-brand-50 to-teal-50/30 rounded-2xl p-6 border border-brand-200 shadow-sm space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="p-2 bg-brand-600 text-white rounded-lg font-bold">⚡ Vibe Coding 新範式</div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex items-start space-x-2">
+                            <span class="text-teal-600 font-bold">✓</span>
+                            <span><strong>自然語言描述：</strong>直接用中文描述功能規格與畫面，AI 自動生成完整程式。</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-teal-600 font-bold">✓</span>
+                            <span><strong>AI 自主除錯：</strong>遇到報錯直接貼給 AI，由 AI 自動診斷並進行修正。</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-teal-600 font-bold">✓</span>
+                            <span><strong>極速原型開發 (MVP)：</strong>數分鐘內完成功能展示，獲得強烈成就感驅動。</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">📊 開發者核心能力轉移對比 (Skill Shift)</h3>
+                        <p class="text-xs text-slate-500">以下圖表展示從傳統寫程式到 Vibe Coding 時代，各項能力佔比的重大重組。</p>
+                    </div>
+                    <div class="flex items-center space-x-4 text-xs font-medium">
+                        <span class="inline-flex items-center"><span class="w-3 h-3 bg-slate-400 rounded-full mr-1"></span> 傳統開發</span>
+                        <span class="inline-flex items-center"><span class="w-3 h-3 bg-brand-600 rounded-full mr-1"></span> Vibe Coding 時代</span>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="skillShiftChart"></canvas>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl text-xs text-slate-600 space-y-1 border border-slate-100">
+                    <p class="font-semibold text-slate-800">💡 核心分析結論：</p>
+                    <p>在 AI 時代，記憶 API 與手寫語法的重要性大幅下降（從 90% 降至 15%）；相反地，<strong>系統架構設計、問題精準定義能力與 Prompt 溝通技巧</strong>成為決定軟體品質的關鍵。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tools" class="scroll-mt-20 space-y-6">
+            <div class="border-l-4 border-brand-600 pl-4">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">二、 核心 AI 工具陣容大解析</h2>
+                <p class="text-slate-600 mt-1">
+                    在 Vibe Coding 的世界中，有些工具是「底層大腦（模型）」，有些則是「整合大腦與代碼庫的載體（AI 原生 IDE / 外掛）」。
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex flex-wrap gap-2 pb-2">
+                    <button onclick="filterTools('all')" id="btn-all" class="tool-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all">全部工具</button>
+                    <button onclick="filterTools('model')" id="btn-model" class="tool-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">🧠 底層大腦 (LLM)</button>
+                    <button onclick="filterTools('ide')" id="btn-ide" class="tool-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">💻 AI 原生 IDE</button>
+                    <button onclick="filterTools('plugin')" id="btn-plugin" class="tool-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">🔌 傳統 IDE 外掛</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="tool-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4" data-category="model">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-3xl">🧠</span>
+                                <div>
+                                    <h3 class="font-bold text-lg text-slate-900">Claude 3.5 Sonnet</h3>
+                                    <span class="inline-block bg-purple-100 text-purple-700 text-xs px-2.5 py-0.5 rounded-full font-medium">底層 AI 模型 | Anthropic</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            AI 開發的「最強大腦」。具備業界公認最頂尖的邏輯推理、架構設計與代碼生成能力，長文本脈絡理解極佳，少有不符合上下文的漏洞。
+                        </p>
+                        <div class="border-t border-slate-100 pt-3 text-xs space-y-1">
+                            <p class="text-slate-500"><strong>🎯 最適合場景：</strong> 作為各大 IDE 的後端推理引擎，或直接於 Web 詢問複雜架構與演算法。</p>
+                            <p class="text-brand-600"><strong>🌟 Vibe 特色：</strong> Cursor、Windsurf 等 AI 工具預設的底層模型首選。</p>
+                        </div>
+                    </div>
+
+                    <div class="tool-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4" data-category="ide">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-3xl">⚡</span>
+                                <div>
+                                    <h3 class="font-bold text-lg text-slate-900">Cursor</h3>
+                                    <span class="inline-block bg-blue-100 text-blue-700 text-xs px-2.5 py-0.5 rounded-full font-medium">AI 原生 IDE | 基於 VS Code</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            AI-Native IDE 的領頭羊。支援 Composer 多檔案同時整合生成、`@Codebase` 向量化專案結構索引，以及極其順暢的 Tab 鍵智慧自動預測。
+                        </p>
+                        <div class="border-t border-slate-100 pt-3 text-xs space-y-1">
+                            <p class="text-slate-500"><strong>🎯 最適合場景：</strong> 追求極致開發速度、需要快速生成全棧 (Full-stack) 原型的開發者。</p>
+                            <p class="text-brand-600"><strong>🌟 Vibe 特色：</strong> 只需要說「幫我寫登入功能」，自動幫你建好前端、API 與資料庫。</p>
+                        </div>
+                    </div>
+
+                    <div class="tool-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4" data-category="ide">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-3xl">🏄‍♂️</span>
+                                <div>
+                                    <h3 class="font-bold text-lg text-slate-900">Windsurf</h3>
+                                    <span class="inline-block bg-teal-100 text-teal-700 text-xs px-2.5 py-0.5 rounded-full font-medium">AI Agent IDE | Codeium</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            強調 Agent 代理協作的後起之秀。獨家 Cascade（瀑布式 Flows）機制，AI 不僅能寫程式，還能主動執行 Terminal 命令、讀取錯誤日誌並自我修正。
+                        </p>
+                        <div class="border-t border-slate-100 pt-3 text-xs space-y-1">
+                            <p class="text-slate-500"><strong>🎯 最適合場景：</strong> 喜歡讓 AI 當高級實習生，自動執行命令與自主除錯的工作流。</p>
+                            <p class="text-brand-600"><strong>🌟 Vibe 特色：</strong> 當主控台報錯時，能主動捕捉 Console Logs 進行下一波修復。</p>
+                        </div>
+                    </div>
+
+                    <div class="tool-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4" data-category="plugin">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-3xl">🤖</span>
+                                <div>
+                                    <h3 class="font-bold text-lg text-slate-900">GitHub Copilot</h3>
+                                    <span class="inline-block bg-amber-100 text-amber-700 text-xs px-2.5 py-0.5 rounded-full font-medium">IDE 外掛 | GitHub / MS</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            最普及的 AI 寫手。可直接安裝於習慣的 VS Code 或 JetBrains，與 GitHub 生態系 (PR, Issues, 企業資安認證) 深度結合。
+                        </p>
+                        <div class="border-t border-slate-100 pt-3 text-xs space-y-1">
+                            <p class="text-slate-500"><strong>🎯 最適合場景：</strong> 已有習慣的 IDE，或在規範嚴格的大型企業環境下開發。</p>
+                            <p class="text-brand-600"><strong>🌟 Vibe 特色：</strong> 企業級資安完善，無縫整合 GitHub 團隊協作流程。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">🕸️ 四大工具多維度能力對比 (Radar Chart)</h3>
+                    <p class="text-xs text-slate-500">從「邏輯推理、多檔案編輯、Agent 自主性、企業資安、新手友善度」五大維度進行評估。</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="toolRadarChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-amber-500 to-amber-600 rounded-2xl p-6 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <span class="bg-black/20 text-amber-100 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">🏆 Vibe Coding 黃金組合</span>
+                    <h3 class="text-xl font-extrabold">Cursor / Windsurf (IDE) + Claude 3.5 Sonnet (LLM)</h3>
+                    <p class="text-amber-100 text-sm">開發者只需提出需求（Prompt），讓 Claude 3.5 在 Cursor/Windsurf 中自動規劃架構與檔案修復，實現「只出嘴巴與想法，AI 自動完成應用」！</p>
+                </div>
+                <button onclick="scrollToSection('workflow')" class="whitespace-nowrap px-5 py-3 bg-white text-amber-700 font-bold rounded-xl shadow hover:bg-amber-50 transition-colors">
+                    體驗 4 步驟工作流 →
+                </button>
+            </div>
+        </section>
+
+        <section id="beginners" class="scroll-mt-20 space-y-6">
+            <div class="border-l-4 border-brand-600 pl-4">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">三、 初學者指南與避坑策略</h2>
+                <p class="text-slate-600 mt-1">
+                    Vibe Coding 極度適合新手建立信心，但若過度依賴 AI，容易陷入黑盒效應。這裡為你拆解三優勢與三大陷阱。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-2xl">🚪</div>
+                    <h3 class="font-bold text-slate-900 text-base">1. 極低的入門門檻</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">門檻不再是繁瑣語法！新手可以用中文描述功能，AI 就能搭出初版程式碼。</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-2xl">🔥</div>
+                    <h3 class="font-bold text-slate-900 text-base">2. 強大的成就感驅動</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">10 分鐘內生成作品原型，擺脫「看了一個月語法還做不出東西」的挫折感。</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-2xl">👩‍🏫</div>
+                    <h3 class="font-bold text-slate-900 text-base">3. 全天候專屬家教</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">遇到不懂的代碼選取後直接問 AI：「請用國中生聽得懂的比喻解釋」，AI 耐心拆解。</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">⚠️ 初學者三大陷阱與破解招式（點擊卡片查看破解法）</h3>
+                    <p class="text-xs text-slate-500">點擊下方卡片翻轉，解鎖應對黑盒效應、除錯盲點與資安風險的破解策略。</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div onclick="toggleTrapCard(this)" class="cursor-pointer bg-slate-50 hover:bg-slate-100/80 p-5 rounded-xl border border-slate-200 transition-all space-y-3 relative overflow-hidden group">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-red-600 bg-red-100 px-2 py-0.5 rounded">陷阱 1</span>
+                            <span class="text-xs text-slate-400 group-hover:text-brand-600">點擊翻轉 🔄</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900">黑盒效應 (Black Box)</h4>
+                        <p class="text-xs text-slate-600 trap-front">程式碼全是 AI 寫的，自己完全看不懂，一旦出錯不知如何是好。</p>
+                        <div class="trap-back hidden pt-2 border-t border-slate-200 text-xs text-brand-700 font-medium">
+                            🛡️ <strong>破解策略：</strong> 永遠要求 AI「邊寫邊說明」，並定期自己閱讀程式碼與註解。
+                        </div>
+                    </div>
+
+                    <div onclick="toggleTrapCard(this)" class="cursor-pointer bg-slate-50 hover:bg-slate-100/80 p-5 rounded-xl border border-slate-200 transition-all space-y-3 relative overflow-hidden group">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-red-600 bg-red-100 px-2 py-0.5 rounded">陷阱 2</span>
+                            <span class="text-xs text-slate-400 group-hover:text-brand-600">點擊翻轉 🔄</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900">缺乏除錯能力 (Debugging)</h4>
+                        <p class="text-xs text-slate-600 trap-front">當 AI 也卡關、反覆修正無果時，新手會徹底束手無策，陷入陷入死循環。</p>
+                        <div class="trap-back hidden pt-2 border-t border-slate-200 text-xs text-brand-700 font-medium">
+                            🛡️ <strong>破解策略：</strong> 補足基礎計算機思維（變數、條件判斷、迴圈、API 概念）。
+                        </div>
+                    </div>
+
+                    <div onclick="toggleTrapCard(this)" class="cursor-pointer bg-slate-50 hover:bg-slate-100/80 p-5 rounded-xl border border-slate-200 transition-all space-y-3 relative overflow-hidden group">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-red-600 bg-red-100 px-2 py-0.5 rounded">陷阱 3</span>
+                            <span class="text-xs text-slate-400 group-hover:text-brand-600">點擊翻轉 🔄</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900">幻覺與資安風險</h4>
+                        <p class="text-xs text-slate-600 trap-front">AI 有時會生成過時或有漏洞的程式碼，新手無從判斷良莠。</p>
+                        <div class="trap-back hidden pt-2 border-t border-slate-200 text-xs text-brand-700 font-medium">
+                            🛡️ <strong>破解策略：</strong> 從 Small Project 開始累積敏感度，切勿將金鑰直接貼給 AI。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-6 text-white space-y-4">
+                <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                    <span>🪜 初學者最佳學習進階路線 Recommendation</span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white/10 p-4 rounded-xl border border-white/10 space-y-2">
+                        <span class="text-xs font-bold text-teal-300">階段 1：零基礎建立信心</span>
+                        <h4 class="font-bold text-base">v0.dev / Bolt.new (網頁版一鍵生成)</h4>
+                        <p class="text-xs text-slate-300">完全不需要安裝環境，在瀏覽器輸入文字即可即時看到網頁或 App 原型。</p>
+                    </div>
+                    <div class="bg-white/10 p-4 rounded-xl border border-white/10 space-y-2">
+                        <span class="text-xs font-bold text-blue-300">階段 2：正式學習專案開發</span>
+                        <h4 class="font-bold text-base">Cursor / Windsurf (AI 原生 IDE)</h4>
+                        <p class="text-xs text-slate-300">學習管理多個檔案，結合 `@Codebase` 建置完整專案，並透過 AI 註解反向學習。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="workflow" class="scroll-mt-20 space-y-6">
+            <div class="border-l-4 border-brand-600 pl-4">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">四、 Vibe Coding 4 步驟實戰與 Prompt 產生器</h2>
+                <p class="text-slate-600 mt-1">
+                    採取「AI 負責打底，人類負責理解與驗收」策略，循序漸進提升開發品質。
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 border-b border-slate-200 pb-4">
+                    <button onclick="setWorkflowStep(1)" id="step-btn-1" class="workflow-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white transition-all">Step 1: 提出想法</button>
+                    <button onclick="setWorkflowStep(2)" id="step-btn-2" class="workflow-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 transition-all">Step 2: AI 生成</button>
+                    <button onclick="setWorkflowStep(3)" id="step-btn-3" class="workflow-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 transition-all">Step 3: 請 AI 解釋</button>
+                    <button onclick="setWorkflowStep(4)" id="step-btn-4" class="workflow-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 transition-all">Step 4: 微調與測試</button>
+                </div>
+
+                <div id="step-content-container" class="space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-2">
+                            <span class="p-2 bg-brand-100 text-brand-700 rounded-lg font-bold text-sm">Step 1</span>
+                            <h3 class="font-bold text-slate-900 text-lg">從 Small Project（小專案）開始</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            不要一開始就想做「下一個 Facebook」。先從「計算機」、「個人履歷頁面」、「記帳小工具」開始體驗流程，累積與 AI 溝通的感覺。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-slate-900 text-sm flex items-center space-x-2">
+                            <span>💡 初學者高勝率 Prompt 產生器</span>
+                        </h4>
+                        <span class="text-xs text-slate-500">點擊範本快速切換</span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="generatePrompt('timer')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-brand-50 hover:border-brand-300 transition-all">⏱️ 倒數計時器 App</button>
+                        <button onclick="generatePrompt('resume')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-brand-50 hover:border-brand-300 transition-all">📄 個人作品集網頁</button>
+                        <button onclick="generatePrompt('finance')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-brand-50 hover:border-brand-300 transition-all">💰 簡易記帳小工具</button>
+                    </div>
+
+                    <div class="relative">
+                        <textarea id="prompt-output" readonly rows="4" class="w-full p-3 bg-white rounded-lg border border-slate-300 text-xs sm:text-sm font-mono text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-500">請幫我寫一個「倒數計時器」網頁，要求：
+1. 包含設定時間、開始、暫停與重置按鈕。
+2. 請在程式碼中加入詳細中文註解，說明每一段邏輯在做什麼。
+3. 請確保 HTML、CSS 與 JS 整合在單一檔案，並使用現代介面風格。</textarea>
+                        <button onclick="copyPrompt()" class="absolute top-2 right-2 px-3 py-1 bg-brand-600 hover:bg-brand-700 text-white text-xs font-medium rounded-md shadow transition-colors">
+                            複製 Prompt 📋
+                        </button>
+                    </div>
+                    <p id="copy-status" class="text-xs text-teal-600 font-medium hidden">✓ 已成功複製到剪貼簿！可直接貼給 Cursor / Claude 3.5 Sonnet。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="scroll-mt-20 space-y-6">
+            <div class="border-l-4 border-brand-600 pl-4">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">五、 AI 工具適配診斷測驗</h2>
+                <p class="text-slate-600 mt-1">
+                    回答 3 個簡單問題，系統將為你推薦最符合你目前背景與需求的 Vibe Coding 工具組合！
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div id="quiz-container" class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-900">1. 你目前的程式開發經驗如何？</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button type="button" onclick="selectQuizOption('q1', 'none', this)" class="q1-opt p-3 text-left rounded-xl border border-slate-200 text-xs sm:text-sm hover:border-brand-500 hover:bg-brand-50 transition-all">
+                                零基礎 / 完全沒寫過程式
+                            </button>
+                            <button type="button" onclick="selectQuizOption('q1', 'basic', this)" class="q1-opt p-3 text-left rounded-xl border border-slate-200 text-xs sm:text-sm hover:border-brand-500 hover:bg-brand-50 transition-all">
+                                初學者 / 懂一些 HTML/Python 基礎
+                            </button>
+                            <button type="button" onclick="selectQuizOption('q1', 'pro', this)" class="q1-opt p-3 text-left rounded-xl border border-slate-200 text-xs sm:text-sm hover:border-brand-500 hover:bg-brand-50 transition-all">
+                                資深工程師 / 企業開發者
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-900">2. 你最主要的開發目標是什麼？</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button type="button" onclick="selectQuizOption('q2', 'prototype', this)" class="q2-opt p-3 text-left rounded-xl border border-slate-200 text-xs sm:text-sm hover:border-brand-500 hover:bg-brand-50 transition-all">
+                                快速做產品原型 (MVP) / 體驗樂趣
+                            </button>
+                            <button type="button" onclick="selectQuizOption('q2', 'agent', this)" class="q2-opt p-3 text-left rounded-xl border border-slate-200 text-xs sm:text-sm hover:border-brand-500 hover:bg-brand-50 transition-all">
+                                讓 AI 自動執行指令、除錯與終端機操作
+                            </button>
+                            <button type="button" onclick="selectQuizOption('q2', 'enterprise', this)" class="q2-opt p-3 text-left rounded-xl border border-slate-200 text-xs sm:text-sm hover:border-brand-500 hover:bg-brand-50 transition-all">
+                                整合 GitHub 工作流與重視企業資安
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-900">3. 你偏好的操作方式？</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button type="button" onclick="selectQuizOption('q3', 'web', this)" class="q3-opt p-3 text-left rounded-xl border border-slate-200 text-xs sm:text-sm hover:border-brand-500 hover:bg-brand-50 transition-all">
+                                網頁打開直接輸入（不想裝任何環境）
+                            </button>
+                            <button type="button" onclick="selectQuizOption('q3', 'ide', this)" class="q3-opt p-3 text-left rounded-xl border border-slate-200 text-xs sm:text-sm hover:border-brand-500 hover:bg-brand-50 transition-all">
+                                使用專業編輯器 (IDE) 管理專案檔案
+                            </button>
+                        </div>
+                    </div>
+
+                    <button onclick="calculateQuizResult()" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-lg shadow-brand-500/20 transition-all">
+                        查看專屬推薦工具 🚀
+                    </button>
+                </div>
+
+                <div id="quiz-result" class="hidden p-6 bg-gradient-to-br from-brand-50 to-teal-50/50 rounded-xl border border-brand-200 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-3xl">🎉</span>
+                        <div>
+                            <h3 class="font-bold text-xl text-slate-900">為你推薦的 Vibe Coding 最佳方案</h3>
+                            <p id="result-subtitle" class="text-xs text-brand-700 font-medium"></p>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg border border-slate-200 space-y-2">
+                        <h4 id="result-title" class="font-bold text-slate-900 text-base"></h4>
+                        <p id="result-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+                    </div>
+                    <button onclick="resetQuiz()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium text-xs rounded-lg transition-colors">
+                        重新測驗 🔄
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500 space-y-2">
+        <p>Vibe Coding 全景探索與學習互動圖鑑 | 基於 Andrej Karpathy 2025 概念製作</p>
+        <p>核心工具：Claude 3.5 Sonnet, Cursor, Windsurf, GitHub Copilot</p>
+    </footer>
+
+    <script>
+        const quizAnswers = { q1: null, q2: null, q3: null };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initSkillShiftChart();
+            initToolRadarChart();
+        });
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        let skillChartInstance = null;
+        let radarChartInstance = null;
+
+        function initSkillShiftChart() {
+            const ctx = document.getElementById('skillShiftChart').getContext('2d');
+            
+            const rawLabels = [
+                '語法與標點背誦',
+                'API 記憶與查文件',
+                '手寫重複樣板代碼',
+                '系統架構與設計',
+                '問題精準定義',
+                'Prompt 溝通引導',
+                '代碼審查與測試'
+            ];
+
+            const wrappedLabels = rawLabels.map(label => {
+                if (label.length > 16) {
+                    const words = label.split(' ');
+                    let lines = [];
+                    let currentLine = '';
+                    words.forEach(word => {
+                        if ((currentLine + word).length > 16) {
+                            lines.push(currentLine.trim());
+                            currentLine = word + ' ';
+                        } else {
+                            currentLine += word + ' ';
+                        }
+                    });
+                    if (currentLine) lines.push(currentLine.trim());
+                    return lines;
+                }
+                return label;
+            });
+
+            skillChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: wrappedLabels,
+                    datasets: [
+                        {
+                            label: '傳統開發模式',
+                            data: [95, 90, 85, 40, 50, 20, 45],
+                            backgroundColor: 'rgba(148, 163, 184, 0.7)',
+                            borderColor: 'rgba(148, 163, 184, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Vibe Coding 時代',
+                            data: [15, 25, 10, 90, 95, 95, 85],
+                            backgroundColor: 'rgba(37, 99, 235, 0.85)',
+                            borderColor: 'rgba(37, 99, 235, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                        return label.join(' ');
+                                    } else {
+                                        return label;
+                                    }
+                                },
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.raw}% 重視度`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) { return value + '%'; },
+                                font: { size: 10 }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: { size: 10 },
+                                maxRotation: 45,
+                                minRotation: 0
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function initToolRadarChart() {
+            const ctx = document.getElementById('toolRadarChart').getContext('2d');
+
+            radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['邏輯推導能力', '多檔案整合編輯', 'Agent 自主修復', '企業資安整合', '新手友善入門'],
+                    datasets: [
+                        {
+                            label: 'Claude 3.5 Sonnet',
+                            data: [98, 70, 65, 80, 85],
+                            backgroundColor: 'rgba(124, 58, 237, 0.15)',
+                            borderColor: 'rgba(124, 58, 237, 1)',
+                            borderWidth: 2,
+                            pointRadius: 3
+                        },
+                        {
+                            label: 'Cursor',
+                            data: [95, 96, 85, 75, 90],
+                            backgroundColor: 'rgba(37, 99, 235, 0.15)',
+                            borderColor: 'rgba(37, 99, 235, 1)',
+                            borderWidth: 2,
+                            pointRadius: 3
+                        },
+                        {
+                            label: 'Windsurf',
+                            data: [92, 90, 98, 70, 88],
+                            backgroundColor: 'rgba(13, 148, 136, 0.15)',
+                            borderColor: 'rgba(13, 148, 136, 1)',
+                            borderWidth: 2,
+                            pointRadius: 3
+                        },
+                        {
+                            label: 'GitHub Copilot',
+                            data: [85, 75, 70, 98, 80],
+                            backgroundColor: 'rgba(217, 119, 6, 0.15)',
+                            borderColor: 'rgba(217, 119, 6, 1)',
+                            borderWidth: 2,
+                            pointRadius: 3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(226, 232, 240, 0.8)' },
+                            grid: { color: 'rgba(226, 232, 240, 0.8)' },
+                            suggestedMin: 50,
+                            suggestedMax: 100,
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { size: 11 },
+                                boxWidth: 12
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                        return label.join(' ');
+                                    } else {
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function filterTools(category) {
+            const cards = document.querySelectorAll('.tool-card');
+            const btns = document.querySelectorAll('.tool-filter-btn');
+
+            btns.forEach(btn => {
+                btn.classList.remove('bg-brand-600', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-600');
+            });
+
+            const activeBtn = document.getElementById(`btn-${category}`);
+            if(activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-slate-600');
+                activeBtn.classList.add('bg-brand-600', 'text-white');
+            }
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function toggleTrapCard(cardEl) {
+            const front = cardEl.querySelector('.trap-front');
+            const back = cardEl.querySelector('.trap-back');
+            
+            if (back.classList.contains('hidden')) {
+                back.classList.remove('hidden');
+                front.classList.add('text-slate-400');
+            } else {
+                back.classList.add('hidden');
+                front.classList.remove('text-slate-400');
+            }
+        }
+
+        function setWorkflowStep(stepNum) {
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`step-btn-${i}`);
+                btn.classList.remove('bg-brand-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            }
+
+            const currentBtn = document.getElementById(`step-btn-${stepNum}`);
+            currentBtn.classList.remove('bg-slate-100', 'text-slate-600');
+            currentBtn.classList.add('bg-brand-600', 'text-white');
+
+            const container = document.getElementById('step-content-container');
+            let html = '';
+
+            switch(stepNum) {
+                case 1:
+                    html = `
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-2">
+                                <span class="p-2 bg-brand-100 text-brand-700 rounded-lg font-bold text-sm">Step 1</span>
+                                <h3 class="font-bold text-slate-900 text-lg">從 Small Project（小專案）開始</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                不要一開始就想做「下一個 Facebook」。先從「計算機」、「個人履歷頁面」、「記帳小工具」開始，體驗完整的需求描述與交互流程。
+                            </p>
+                        </div>
+                    `;
+                    break;
+                case 2:
+                    html = `
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-2">
+                                <span class="p-2 bg-brand-100 text-brand-700 rounded-lg font-bold text-sm">Step 2</span>
+                                <h3 class="font-bold text-slate-900 text-lg">將 AI 當作導師，而不是單純代寫工具</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                下 Prompt 時，要求 AI「在代碼中加入詳細註解，說明每一段邏輯」。這能確保你隨時理解 AI 究竟寫了什麼，避免程式碼成為不可控的黑盒。
+                            </p>
+                        </div>
+                    `;
+                    break;
+                case 3:
+                    html = `
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-2">
+                                <span class="p-2 bg-brand-100 text-brand-700 rounded-lg font-bold text-sm">Step 3</span>
+                                <h3 class="font-bold text-slate-900 text-lg">請 AI 拆解解釋與補足計算機思維</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                遇到不懂的語法，選取該區段並問 AI：「請用國中生聽得懂的比喻解釋這段 API／迴圈」。藉此建立「資料庫、前端、後端」溝通的抽象架構概念。
+                            </p>
+                        </div>
+                    `;
+                    break;
+                case 4:
+                    html = `
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-2">
+                                <span class="p-2 bg-brand-100 text-brand-700 rounded-lg font-bold text-sm">Step 4</span>
+                                <h3 class="font-bold text-slate-900 text-lg">練習自己動手「改小地方」與測試</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                主體生成後，試著手動修改背景顏色、按鈕文字或簡單的判斷邏輯。從小修改中建立真正的掌控感，培養對程式碼結構的敏感度。
+                            </p>
+                        </div>
+                    `;
+                    break;
+            }
+            container.innerHTML = html;
+        }
+
+        function generatePrompt(type) {
+            const textarea = document.getElementById('prompt-output');
+            const status = document.getElementById('copy-status');
+            status.classList.add('hidden');
+
+            if (type === 'timer') {
+                textarea.value = `請幫我寫一個「倒數計時器」網頁，要求：\n1. 包含設定時間、開始、暫停與重置按鈕。\n2. 請在程式碼中加入詳細中文註解，說明每一段邏輯在做什麼。\n3. 請確保 HTML、CSS 與 JS 整合在單一檔案，並使用現代介面風格。`;
+            } else if (type === 'resume') {
+                textarea.value = `請幫我製作一個「個人簡歷作品集」單頁網站，要求：\n1. 包含個人簡介、專業技能卡片、專案經歷與聯絡方式區塊。\n2. 使用 Tailwind CSS 進行優雅的響應式版面設計。\n3. 請為每一段 HTML 結構加上註解，並說明如何修改內容。`;
+            } else if (type === 'finance') {
+                textarea.value = `請幫我開發一個「簡易記帳小工具」，要求：\n1. 能輸入消費項目名稱與金額，並即時列出明細與計算總支出。\n2. 提供「刪除」項目功能。\n3. 請加入中文註解解釋 JavaScript Array 的資料處理邏輯。`;
+            }
+        }
+
+        function copyPrompt() {
+            const textarea = document.getElementById('prompt-output');
+            textarea.select();
+            document.execCommand('copy');
+
+            const status = document.getElementById('copy-status');
+            status.classList.remove('hidden');
+            setTimeout(() => {
+                status.classList.add('hidden');
+            }, 3000);
+        }
+
+        function selectQuizOption(q, val, btnEl) {
+            quizAnswers[q] = val;
+
+            const opts = document.querySelectorAll(`.${q}-opt`);
+            opts.forEach(opt => {
+                opt.classList.remove('border-brand-500', 'bg-brand-50', 'font-bold');
+            });
+            btnEl.classList.add('border-brand-500', 'bg-brand-50', 'font-bold');
+        }
+
+        function calculateQuizResult() {
+            if (!quizAnswers.q1 || !quizAnswers.q2 || !quizAnswers.q3) {
+                alert('請完成所有 3 道題目後再點擊查看結果！');
+                return;
+            }
+
+            const container = document.getElementById('quiz-container');
+            const resultBox = document.getElementById('quiz-result');
+            const title = document.getElementById('result-title');
+            const subtitle = document.getElementById('result-subtitle');
+            const desc = document.getElementById('result-desc');
+
+            container.classList.add('hidden');
+            resultBox.classList.remove('hidden');
+
+            if (quizAnswers.q3 === 'web' || quizAnswers.q1 === 'none') {
+                subtitle.innerText = '適合零基礎／不想安裝複雜環境的快速入門組合';
+                title.innerText = '推薦：v0.dev / Bolt.new + Claude 3.5 Sonnet (Web)';
+                desc.innerText = '完全不需要設定本地開發環境！建議先從 v0.dev 或 Bolt.new 開始，在瀏覽器輸入自然語言快速產出應用畫面，遇到問題隨時複製代碼請教 Claude 3.5 Sonnet。';
+            } else if (quizAnswers.q2 === 'agent') {
+                subtitle.innerText = '適合喜愛 AI Agent 自動化與終端機自主修復者';
+                title.innerText = '推薦：Windsurf (IDE) + Claude 3.5 Sonnet';
+                desc.innerText = 'Windsurf 的 Cascade 瀑布流機制能自動執行 Terminal 命令與讀取錯誤 Log，非常適合想讓 AI 當作高級實習生自主解決 Bug 的開發流程。';
+            } else if (quizAnswers.q2 === 'enterprise' || quizAnswers.q1 === 'pro') {
+                subtitle.innerText = '適合企業級資安、規範開發與既有 IDE 整合';
+                title.innerText = '推薦：GitHub Copilot + VS Code / JetBrains';
+                desc.innerText = 'GitHub Copilot 具備企業級資安認證，且能無縫整合 GitHub Pull Request 與 Issues 生態系，非常適合大型專案或團隊開發。';
+            } else {
+                subtitle.innerText = 'Vibe Coding 業界最火熱的全能強悍組合';
+                title.innerText = '推薦：Cursor (IDE) + Claude 3.5 Sonnet';
+                desc.innerText = 'Cursor 支援 Composer 多檔案同時生成與 @Codebase 向量索引，搭配 Claude 3.5 Sonnet 能為你快速實現全棧專案開發，是目前 Vibe Coding 的首選！';
+            }
+        }
+
+        function resetQuiz() {
+            quizAnswers.q1 = null;
+            quizAnswers.q2 = null;
+            quizAnswers.q3 = null;
+
+            document.querySelectorAll('.q1-opt, .q2-opt, .q3-opt').forEach(opt => {
+                opt.classList.remove('border-brand-500', 'bg-brand-50', 'font-bold');
+            });
+
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
